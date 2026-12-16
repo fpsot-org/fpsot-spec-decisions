@@ -31,6 +31,10 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - Three more test cases: a deemed record whose only input by reference is the application set, a deemed record at level 3 of `ca-federal` that revises no referral, and the same record revising the referral, which passes.
 - A question for counsel on whether the law accepts a deemed result under human review, or asks for an attestation.
 
+### Fixed
+
+- The source of decree 2017-330 in `jurisdictions/fr.yaml` links to the archived copy of its text, since the publisher's page now refuses link checks.
+
 ## [0.2.0] - 2026-11-18
 
 ### Changed
