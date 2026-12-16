@@ -161,6 +161,34 @@ case_fails deemed-names-deciding-person 'a deemed record names no review step an
   'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["automationDegree"] = "human-decided"; wj(p, d)'
 case_fails deemed-without-expiry-reference 'a deemed record names the clock expiry among its inputs by reference \(DEC-049\)' \
   'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["inputs"] = [dict(i, value="2026-12-01") for i in d["inputs"]]; [i.pop("reference") for i in d["inputs"]]; wj(p, d)'
+case_fails deemed-without-clock-input 'a deemed record names the clock expiry among its inputs by reference \(DEC-049\)' \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["inputs"] = [i for i in d["inputs"] if i["name"] != "clock-expiry"]; wj(p, d)'
+case_fails deemed-at-review-level-without-referral 'revises the record referred with human-review-required before the expiry \(DEC-067, DEC-043\)' \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["profiles"] = [{"code": "core", "version": "0.1.0"}, {"code": "ca-federal", "version": "0.1.0"}]; d["impactLevel"] = "level-3"; wj(p, d)'
+
+# case_passes NAME PYTHON: the changed copy still passes.
+case_passes() {
+  local name=$1 script=$2 dir="$tmp/$1" out
+  mkdir -p "$dir"
+  cp -r "$here/model" "$here/profiles" "$here/registry" "$here/examples" "$dir/"
+  (cd "$dir" && python3 -I -c "import json, yaml
+def rj(p): return json.load(open(p, encoding='utf-8'))
+def wj(p, d): json.dump(d, open(p, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+$script") || { echo "FAIL: case $name: the setup script failed"; fail=1; return; }
+  if ! out=$(python3 -I "$check" "$dir" 2>&1); then
+    echo "FAIL: case $name should pass:"; echo "$out" | grep FAIL | head -5; fail=1
+  else
+    echo "ok: case $name passes"
+  fi
+}
+
+# A deemed record at a level that asks for human review revises the referral made before the expiry (DEC-067).
+case_passes deemed-at-review-level-revises-referral \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["profiles"] = [{"code": "core", "version": "0.1.0"}, {"code": "ca-federal", "version": "0.1.0"}]; d["impactLevel"] = "level-3"
+r = {k: v for k, v in d.items() if k not in ("outcome", "deemed")}
+r.update(id="019a7c21-5b3e-7d40-8f12-3a4b5c6d7e00", resultKind="referred", referralReason="human-review-required", recommendedOutcome="granted", inputs=[i for i in d["inputs"] if i["name"] != "clock-expiry"], recordTime="2026-11-20T00:00:00.000Z", startedAt="2026-11-20T00:00:00.120Z", completedAt="2026-11-20T00:00:00.140Z", createdAt="2026-11-20T00:00:00.150Z", updatedAt="2026-11-20T00:00:00.150Z")
+wj("examples/deemed/referred-record.json", r)
+d["predecessorId"] = r["id"]; d["changeCause"] = "clock-expiry"; wj(p, d)'
 
 [ $fail -eq 0 ] && echo "PASS: every case"
 exit $fail

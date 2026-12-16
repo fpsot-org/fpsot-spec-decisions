@@ -81,7 +81,7 @@ Other specs own business events and event ids (OBS), actors and representation (
 ## Human review
 
 - Derive `automationDegree` from the review steps: `fully-automated`, `human-confirmed`, `human-decided`; never from a setting; a step that only refers the case on or asks for a fact does not count (DEC-060).
-- Where a profile level or the decision type asks for review: no final `decided` without a review step that kept or changed the result; until then `referred` with `human-review-required` and `recommendedOutcome`; the final record revises the referred one (DEC-061).
+- Where a profile level or the decision type asks for review: no final `decided` without a review step that kept or changed the result; until then `referred` with `human-review-required` and `recommendedOutcome`; the final record revises the referred one (DEC-061). A deemed record is outside DEC-061: where review is asked and a clock has a deemed effect, refer the record before the expiry, and the deemed record revises that referral with no review step (DEC-067).
 - Each `ReviewStep` is its own record: actor (IAM-091), represented party (IAM-064), authority, items shown, action, agreement, justification with language, times; the service never pre-fills the justification or offers a template for it; an override reason for a change or disagreement (DEC-062).
 - Reviewers can set aside, change or reverse results; an authorized role can stop automation of a decision type; observations, reconsiderations and appeals lead to review steps (DEC-063).
 - Dual review: two steps by different actors before a final `decided` (DEC-064).

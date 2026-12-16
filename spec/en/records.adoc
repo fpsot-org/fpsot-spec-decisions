@@ -78,7 +78,7 @@ A reference to a source system that can change or destroy the value cannot eithe
 *DEC-043.* A decision service MUST NOT change or delete a decision record before its retention ends.
 To correct, review, reconsider or reprocess a decision, it MUST create a new record.
 The new record MUST name the old one in `predecessorId`, give a `changeCause` code and hold every field again.
-A record that revises a `referred` record with a `decided` result MUST name at least one review step.
+A `decided` record that revises a `referred` one MUST name a review step, unless DEC-049 marks it deemed.
 A record that revises an `insufficient-information` record MUST rest on new inputs or on a review step.
 It MUST NOT rest on elapsed time alone.
 
@@ -175,10 +175,12 @@ The case specification records the expiry and its effect under CAS-065.
 The permits specification relies on this mark under PRM-086.
 
 The check `examples/check-examples.py` refuses a deemed record that names a review step or a degree other than `fully-automated`.
+It also refuses one that does not name the input `clock-expiry` of the examples by reference.
 It cannot find an unmarked record that a clock produced, since the clock lives in the case record.
 The file `examples/deemed/decision-record-deemed.json` shows a deemed acceptance.
-May a deemed record stand where a profile level asks for human review under DEC-061?
-That is a question for counsel.
+
+DEC-061 does not apply to a deemed record.
+DEC-067 sets what a level that asks for human review requires instead.
 
 == References
 
@@ -192,7 +194,7 @@ That is a question for counsel.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Marks a decision that a clock expiry produced (DEC-049).
+|0.3.0 |Unreleased |Marks a decision that a clock expiry produced (DEC-049), which needs no review step when it revises a referred record (DEC-043, DEC-067).
 |0.2.0 |2026-11-18 |Defines the replay of a reviewed record (DEC-047).
 |0.1.0 |2026-11-15 |First version.
 |===

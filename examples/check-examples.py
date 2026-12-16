@@ -21,10 +21,13 @@ It runs two kinds of checks, and reports every failure with the rule it breaks.
   that kept or changed it, the degree of automation matches the review steps, no
   prose in records, no value of a fact in an event, notices meet the profiles, and the
   English and French features match and each states a reason code, and a deemed record
-  is decided, names no review step and names the clock expiry by reference.
+  is decided, names no review step and names the clock expiry by reference under the fact
+  code clock-expiry; at a level that asks for human review, it revises the record referred
+  with human-review-required before the expiry (DEC-067).
 
 The records in examples/deemed/ get the schema checks, the prose check and the deemed
-checks only, since they belong to another decision type than the gated example.
+checks only, since they belong to another decision type than the gated example. A referred
+record that a deemed one revises sits beside them as examples/deemed/referred-*.json.
 """
 import glob
 import json
@@ -34,6 +37,8 @@ import sys
 
 import yaml
 
+# The fact code of the clock expiry that a deemed record names by reference (DEC-049).
+CLOCK_EXPIRY = "clock-expiry"
 BUILTIN = {"string", "integer", "boolean", "uri", "date", "datetime", "double", "float"}
 URI = re.compile(r"^(https?://|mailto:|tel:)\S+$")
 GENERIC = {"not-eligible", "ineligible", "does-not-meet-criteria", "criteria-not-met", "policy",
@@ -200,8 +205,18 @@ def check_deemed(where, r):
     if r.get("reviewStepIds") or r.get("automationDegree") != "fully-automated":
         fail(where, "a deemed record names no review step and no person, and its degree is fully-automated",
              "DEC-049")
-    if not any("reference" in i for i in r.get("inputs", [])):
+    if not any(i.get("name") == CLOCK_EXPIRY and "reference" in i for i in r.get("inputs", [])):
         fail(where, "a deemed record names the clock expiry among its inputs by reference", "DEC-049")
+
+
+def check_deemed_gated(where, r, levels, known):
+    """A deemed record at a level that asks for human review revises the referral of DEC-067."""
+    if not r.get("deemed") or not any(lv.get("humanReview") for lv in levels):
+        return
+    before = known.get(r.get("predecessorId"))
+    if not before or before.get("resultKind") != "referred" or before.get("referralReason") != "human-review-required":
+        fail(where, f"a deemed record at {r.get('impactLevel')}, which asks for human review, revises the record "
+             "referred with human-review-required before the expiry", "DEC-067, DEC-043")
 
 
 def prose(where, doc):
@@ -372,6 +387,7 @@ def main():
         if r.get("profiles") != dtype["profiles"] or r.get("impactLevel") != dtype["impactLevel"]:
             fail(where, "the profiles and the impact level must match the decision type", "DEC-011, DEC-013")
         levels = levels_of(r.get("profiles", []), r.get("impactLevel"), where)
+        check_deemed_gated(where, r, levels, {k: v[1] for k, v in records.items()})
         for inp in r.get("inputs", []):
             if ("value" in inp) == ("reference" in inp):
                 fail(where, f"input {inp.get('name')} needs a value or a reference, not both", "DEC-042")
@@ -444,7 +460,8 @@ def main():
             pred = records[pred][1].get("predecessorId")
         # A referral or a request for information never ends in an automated result (DEC-043).
         before = records.get(r.get("predecessorId"), (None, {}))[1]
-        if before.get("resultKind") == "referred" and kind == "decided" and not r.get("reviewStepIds"):
+        if before.get("resultKind") == "referred" and kind == "decided" and not r.get("reviewStepIds") \
+                and not r.get("deemed"):
             fail(where, "a decided record that revises a referred record must name a review step", "DEC-043")
         if before.get("resultKind") == "insufficient-information" and not r.get("reviewStepIds"):
             old = {json.dumps(i, sort_keys=True) for i in before.get("inputs", [])}
@@ -470,7 +487,7 @@ def main():
         if r.get("automationDegree") != degree:
             fail(where, f"the degree of automation must be {degree}, from the review steps", "DEC-060")
         gated = dtype["humanReview"] or any(l.get("humanReview") for l in levels)
-        if kind == "decided" and gated and not deciding:
+        if kind == "decided" and gated and not deciding and not r.get("deemed"):
             fail(where, f"impact level {r.get('impactLevel')} needs a review step before a decided result", "DEC-061")
         dual = dtype["dualReview"] or any(l.get("dualReview") for l in levels)
         if kind == "decided" and dual and len({s.get("actorId") for s in deciding}) < 2:
@@ -482,6 +499,12 @@ def main():
 
     # Deemed records of another decision type (DEC-049).
     deemed = sorted(glob.glob(os.path.join(ex, "deemed", "decision-record*.json")))
+    # A deemed record may revise a referred record kept beside it as examples/deemed/referred-*.json (DEC-067).
+    known = {rid: doc for rid, (_, doc) in records.items()}
+    for p in sorted(glob.glob(os.path.join(ex, "deemed", "referred-*.json"))):
+        doc = load(p)
+        model.check(doc, "DecisionRecord", rel(p))
+        known[doc.get("id")] = doc
     for p in deemed:
         doc, where = load(p), rel(p)
         model.check(doc, "DecisionRecord", where)
@@ -490,8 +513,8 @@ def main():
             fail(where, "a record in examples/deemed/ must set deemed", "DEC-049")
         if doc.get("resultKind") == "decided" and not doc.get("outcome"):
             fail(where, "a decided result has an outcome", "DEC-024")
-        levels_of(doc.get("profiles", []), doc.get("impactLevel"), where)
         check_deemed(where, doc)
+        check_deemed_gated(where, doc, levels_of(doc.get("profiles", []), doc.get("impactLevel"), where), known)
 
     for sid, (where, s) in steps.items():
         if s.get("decisionId") not in records:

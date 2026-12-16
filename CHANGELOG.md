@@ -18,12 +18,16 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - DEC-038 points, as information only, to the open data page of the integrations specification (INT-093), which shows how to describe a release of decision rules as a DCAT dataset.
 - The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the profiles and the example files against the LinkML model. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step.
 - The model is version 0.3.0.
+- DEC-061 does not apply to a deemed record of DEC-049, whose result the law draws from the expiry of a clock; DEC-043 lets a deemed record revise a referred record without a review step. Without this, a deemed record at a level that asks for human review, such as levels 3 and 4 of the `ca-federal` profile, could meet neither rule.
 
 ### Added
 
 - DEC-049 and the optional slot `DecisionRecord.deemed`: a record whose result the expiry of a clock produced sets `deemed` to `true`, is `decided` and `fully-automated`, names no review step and names the clock expiry among its inputs by reference. A record that a person decided or confirmed never sets it. The permits specification (PRM-086) and the case specification (CAS-065) rely on this mark.
 - The example `examples/deemed/decision-record-deemed.json` of a deemed acceptance, its checks in `examples/check-examples.py`, and three test cases: a person-decided record marked deemed, a deemed record with a human degree, and a deemed record without the clock expiry by reference.
-- A question for counsel on deemed records where a profile level asks for human review.
+- DEC-067: where a profile level or a decision type asks for human review and a clock of the decision type has a deemed effect, the service refers the record with `human-review-required` before the expiry, and the deemed record revises that referral with no review step. `examples/check-examples.py` refuses a deemed record at such a level that revises no such referral.
+- The deemed check now asks for the input named `clock-expiry` by reference; any other input by reference, such as the application set, no longer meets it.
+- Three more test cases: a deemed record whose only input by reference is the application set, a deemed record at level 3 of `ca-federal` that revises no referral, and the same record revising the referral, which passes.
+- A question for counsel on whether the law accepts a deemed result under human review, or asks for an attestation.
 
 ## [0.2.0] - 2026-11-18
 

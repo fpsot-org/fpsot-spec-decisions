@@ -79,7 +79,7 @@ Une référence à un système source qui peut modifier ou détruire la valeur n
 *DEC-043.* Un service de décision NE DOIT PAS modifier ni supprimer un enregistrement avant la fin de sa conservation.
 Pour corriger, réviser, réexaminer ou retraiter une décision, il DOIT créer un nouvel enregistrement.
 Le nouvel enregistrement DOIT nommer l’ancien dans `predecessorId`, donner un code `changeCause` et contenir de nouveau tous les champs.
-Un enregistrement qui révise un enregistrement `referred` par un résultat `decided` DOIT nommer au moins une étape de révision.
+Un enregistrement `decided` qui révise un enregistrement `referred` DOIT nommer une étape de révision, sauf un enregistrement réputé de DEC-049.
 Un enregistrement qui révise un enregistrement `insufficient-information` DOIT reposer sur de nouveaux intrants ou sur une étape de révision.
 Il NE DOIT PAS reposer sur le seul passage du temps.
 
@@ -179,11 +179,13 @@ La spécification sur les affaires consigne l’expiration et son effet selon CA
 La spécification sur les permis s’appuie sur cette marque selon PRM-086.
 
 Le contrôle `examples/check-examples.py` refuse un enregistrement réputé qui nomme une étape de révision ou un degré autre que `fully-automated`.
+Il refuse aussi celui qui ne nomme pas par référence l’intrant `clock-expiry` des exemples.
 Il ne peut pas trouver un enregistrement sans marque qu’un décompte a produit.
 Le décompte vit en effet dans le dossier de l’affaire.
 Le fichier `examples/deemed/decision-record-deemed.json` montre une acceptation implicite.
-Un enregistrement réputé peut-il tenir quand un niveau de profil exige une révision humaine selon DEC-061?
-C’est une question pour les juristes.
+
+DEC-061 ne s’applique pas à un enregistrement réputé.
+DEC-067 fixe ce qu’exige à la place un niveau qui demande une révision humaine.
 
 == Références
 
@@ -197,7 +199,7 @@ C’est une question pour les juristes.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Marque une décision que l’expiration d’un décompte a produite (DEC-049).
+|0.3.0 |Non publiée |Marque une décision que l’expiration d’un décompte a produite (DEC-049), qui ne nomme aucune étape de révision quand elle révise un enregistrement renvoyé (DEC-043, DEC-067).
 |0.2.0 |2026-11-18 |Définit la réexécution d’un enregistrement révisé (DEC-047).
 |0.1.0 |2026-11-15 |Première version.
 |===
