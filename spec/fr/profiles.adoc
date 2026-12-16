@@ -28,7 +28,7 @@ Le fichier `examples/decision-type.yaml` décrit une allocation de logement fict
 [[DEC-011]]
 *DEC-011.* Un type de décision DOIT déclarer le profil `core`, et chaque profil de ce tableau dont la loi s’applique.
 Le service de décision DOIT appliquer chaque contrôle de chaque profil déclaré au niveau d’incidence du type de décision.
-Chaque profil est un fichier de la classe `Profile` dans le dossier `profiles/`.
+Chaque profil est un fichier de la classe `DecisionProfile` dans le dossier `profiles/`.
 Quand deux profils fixent le même contrôle, le réglage le plus strict s’applique :
 
 * `humanReview`, `dualReview` et `allReasons` : `true` est plus strict que `false`.
@@ -115,6 +115,7 @@ Le contenu de chaque évaluation reste la responsabilité de l’organisme respo
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |Non publiée |Renomme `DecisionProfile` la classe d’un profil (DEC-011).
 |0.2.0 |2026-11-18 |Définit quel réglage est le plus strict (DEC-011).
 |0.1.0 |2026-11-15 |Première version.
 |===

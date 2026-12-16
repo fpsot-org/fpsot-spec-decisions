@@ -119,6 +119,12 @@ case_fails reviewer-id-in-event '\$\.data\.actorId is not allowed by the event s
   's = rj(S); wj("examples/decision-event-review-step.json", {"specversion": "1.0", "id": s["id"], "source": "/v1/review-steps", "type": "org.fpsot.decisions.review-step.recorded", "time": s["createdAt"], "datacontenttype": "application/json", "data": {"reviewStepId": s["id"], "decisionId": s["decisionId"], "actorId": s["actorId"], "actorRole": s["actorRole"], "representedPartyId": s["representedPartyId"], "action": s["action"], "agreement": s["agreement"]}})'
 case_fails notice-without-timestamps 'createdAt is required in Notice \(DEC-040\)' \
   'd = rj(N); del d["createdAt"]; wj(N, d)'
+case_fails person-decided-marked-deemed 'a deemed record names no review step and no person, and its degree is fully-automated \(DEC-049\)' \
+  'd = rj(R2); d["deemed"] = True; wj(R2, d)'
+case_fails deemed-names-deciding-person 'a deemed record names no review step and no person, and its degree is fully-automated \(DEC-049\)' \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["automationDegree"] = "human-decided"; wj(p, d)'
+case_fails deemed-without-expiry-reference 'a deemed record names the clock expiry among its inputs by reference \(DEC-049\)' \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["inputs"] = [dict(i, value="2026-12-01") for i in d["inputs"]]; [i.pop("reference") for i in d["inputs"]]; wj(p, d)'
 
 [ $fail -eq 0 ] && echo "PASS: every case"
 exit $fail

@@ -112,6 +112,10 @@ Certaines lois permettent à un organisme de retenir des renseignements protég�
 Un organisme peut-il encore retenir des règles en code source ouvert ?
 C’est une question pour les juristes.
 
+La spécification de {abbr-fpsot} sur les intégrations montre comment décrire une version de règles de décision comme jeu de données.
+INT-093 fixe cette correspondance sur sa link:https://fpsot.org/fr/integrations/open-data/[page sur les données ouvertes].
+Cette page est informative ici et n’ajoute aucune obligation à cette règle.
+
 == Références
 
 === Références informatives
@@ -125,6 +129,7 @@ C’est une question pour les juristes.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |Non publiée |Renvoie à la description d’une version de règles comme jeu de données, dans la spécification sur les intégrations (DEC-038).
 |0.2.0 |2026-11-18 |Nomme l’attribut de la période de révision (DEC-034) et donne une copie archivée d’une source.
 |0.1.0 |2026-11-15 |Première version.
 |===

@@ -6,6 +6,24 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- The class `Profile` of `model/decisions.yaml` is now `DecisionProfile`, so that it no longer clashes with the profile classes of other FPSOT models. A tool or a model that names `Profile` must use the new name; the profile files themselves do not change (DEC-011).
+
+### Changed
+
+- The model imports release v0.2.0 of the data types model; its copy replaces `model/imports/data-types.yaml` unchanged.
+- The model no longer defines its own `OpaqueId`, `SemanticVersion`, `Sha256Digest`, `LanguageTag`, `Any` and `LegalSource`, and uses the shared definitions of the data types model instead (DAT-090). The patterns are the same.
+- `LegalSource` gains the optional `citation` of the shared definition (DAT-098), beside `uri` and `otherLanguageUris`. Every record that was valid stays valid; `examples/check-examples.py` accepts a citation with spaces.
+- DEC-038 points, as information only, to the open data page of the integrations specification (INT-093), which shows how to describe a release of decision rules as a DCAT dataset.
+- The model is version 0.3.0.
+
+### Added
+
+- DEC-049 and the optional slot `DecisionRecord.deemed`: a record whose result the expiry of a clock produced sets `deemed` to `true`, is `decided` and `fully-automated`, names no review step and names the clock expiry among its inputs by reference. A record that a person decided or confirmed never sets it. The permits specification (PRM-086) and the case specification (CAS-065) rely on this mark.
+- The example `examples/deemed/decision-record-deemed.json` of a deemed acceptance, its checks in `examples/check-examples.py`, and three test cases: a person-decided record marked deemed, a deemed record with a human degree, and a deemed record without the clock expiry by reference.
+- A question for counsel on deemed records where a profile level asks for human review.
+
 ## [0.2.0] - 2026-11-18
 
 ### Changed
@@ -53,5 +71,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The generated forms of the model under DMO-014 and DMO-015 are deferred to the conformance suite.
 - The `model/examples/` folder of DMO-017 is deferred to the conformance suite; the examples sit in `examples/` for now.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-decisions/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-decisions/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-decisions/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-decisions/releases/tag/v0.1.0

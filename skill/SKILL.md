@@ -8,7 +8,7 @@ description: Decision rules for FPSOT software. Use when writing or reviewing co
 Summary of the FPSOT decisions specification. It adds no rules of its own.
 The spec text in `spec/` wins on any difference. Each line cites its requirement ID.
 It standardizes the decision, not the engine: no rule requires a rules engine, a framework or a product.
-The record form is `model/decisions.yaml`; the profiles are in `profiles/`; `examples/check-examples.py` checks the examples.
+The record form is `model/decisions.yaml`; the profiles are in `profiles/`, in the form of the class `DecisionProfile`; `examples/check-examples.py` checks the examples.
 
 Each line keeps the strength of its rule: "must" and "must not" are MUST and MUST NOT, "should" and "should not" are SHOULD and SHOULD NOT, "may" is MAY.
 
@@ -51,7 +51,7 @@ Other specs own business events and event ids (OBS), actors and representation (
 - Resolver: at most one version, from those enacted at or before the record time, whose validity holds the effective date; no overlaps; none found gives `not-applicable`, the only record that may omit `ruleSet` (DEC-035).
 - Retroactive change: a new version, new revised decisions with cause `retroactive-law`, never an overwrite; payments are their own events (DEC-036).
 - Amounts and thresholds in `ParameterSet` files (should), each value with validity, enactment time and source, packaged at build, never read from a mutable store (DEC-037).
-- FPSOT publishes its reference rules; adopters should publish theirs or name the legal ground (DEC-038).
+- FPSOT publishes its reference rules; adopters should publish theirs or name the legal ground (DEC-038). The integrations open-data page (INT-093) shows, informatively, how to describe a rule release as a DCAT dataset.
 
 ## Records
 
@@ -64,6 +64,7 @@ Other specs own business events and event ids (OBS), actors and representation (
 - Retention rules name the schedule rule, legal hold and destruction events as OBS-102 to OBS-104 set; keep rule versions, parameters and scheme releases while a record uses them (DEC-046).
 - Replay "as decided" gives the same result and reasons; for a reviewed record, it gives the result the reviewers saw and checks the recorded review steps, not their judgment; "as corrected" gives a new revising record (DEC-047).
 - A trace is optional, referenced by URI and digest, never inline, and kept as long as the record (DEC-048).
+- A record whose result a clock expiry produced sets `deemed: true`; it is `decided` and `fully-automated`, names no review step, and names the clock expiry among its inputs by reference; a record that a person decided or confirmed never sets `deemed` (DEC-049).
 
 ## Reasons and notices
 
