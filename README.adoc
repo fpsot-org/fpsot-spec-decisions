@@ -15,9 +15,9 @@ Each requirement has an ID from `DEC-001` to `DEC-086`.
 * Describe each decision type with its profiles, its impact level and its impact assessments (DEC-010 to DEC-014). The profiles are data files in `profiles/`.
 * Implement the decision contract: record inputs, an evaluation context with the effective date and the record time, and four result kinds (DEC-020 to DEC-028).
 * Give each rule version its metadata, keep every version that an open decision needs, and keep amounts in dated parameter files (DEC-030 to DEC-038).
-* Keep one record for each result, in the form of `model/decisions.yaml`, and never change it (DEC-040 to DEC-048).
+* Keep one record for each result, in the form of `model/decisions.yaml`, and never change it (DEC-040 to DEC-049).
 * Give reasons as codes of a concept scheme, with values and the cited provision, and render notices at notice time (DEC-050 to DEC-058).
-* Gate final results on review steps where a profile asks for it, and derive the degree of automation from them (DEC-060 to DEC-066).
+* Gate final results on review steps where a profile asks for it, and derive the degree of automation from them (DEC-060 to DEC-067).
 * Answer refusals as successes, emit business events and CloudEvents events without personal values (DEC-070 to DEC-073). The event schemas are in `registry/events/`.
 * Test with scenarios, frozen corpora and the decision conformance suite (DEC-080 to DEC-086).
 * Run `bash examples/test-examples.sh` to check the example files, after `pip install --require-hashes -r examples/requirements.txt`.

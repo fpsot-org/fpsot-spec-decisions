@@ -37,6 +37,8 @@ L’enregistrement garde alors dans `recommendedOutcome` l’issue que proposaie
 L’enregistrement final DOIT nommer les étapes de révision qui y ont mené, et réviser l’enregistrement renvoyé selon DEC-043.
 Chaque étape de révision DOIT porter sur un enregistrement que l’enregistrement final révise.
 
+Cette règle ne s’applique pas à un enregistrement réputé de DEC-049.
+La loi tire son résultat de l’expiration d’un décompte, et non du service.
 Le service applique cette règle, si bien qu’aucun fournisseur de règles ne peut s’y soustraire.
 Les fichiers `examples/decision-record-1.json`, `examples/review-step.json` et `examples/decision-record-2.json` montrent les trois enregistrements d’une décision contrôlée.
 
@@ -101,6 +103,22 @@ Le texte proposé de la directive fédérale demande aux institutions de documen
 Ce point est _à vérifier_ dans le texte de 2025.
 Des taux de dérogation élevés révèlent une règle faible, et des taux près de zéro peuvent révéler un biais d’automatisation.
 
+== Décisions réputées et révision humaine
+
+[[DEC-067]]
+*DEC-067.* Un niveau ou un type de décision peut exiger une révision humaine quand un décompte a un effet réputé.
+Le service de décision DOIT alors renvoyer l’enregistrement en révision avant l’expiration du décompte.
+Cet enregistrement DOIT être `referred`, avec le motif `human-review-required` de DEC-061.
+Un enregistrement réputé selon DEC-049 à un tel niveau DOIT réviser cet enregistrement renvoyé selon DEC-043.
+Il NE DOIT PAS nommer d’étape de révision, comme le dit DEC-049.
+
+La loi, et non le service, tire le résultat de l’expiration.
+Le renvoi donne à une personne le temps de décider avant l’expiration.
+Un résultat réputé ne suit alors que si personne n’a agi.
+Un enregistrement réputé qui ne révise aucun renvoi montre que personne n’a pu agir.
+Le contrôle `examples/check-examples.py` le refuse.
+Savoir si la loi exige que l’organisme atteste un effet réputé reste une question pour les juristes.
+
 == Références
 
 === Références informatives
@@ -114,6 +132,7 @@ Des taux de dérogation élevés révèlent une règle faible, et des taux près
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |2026-12-16 |Exclut un enregistrement réputé de DEC-061, et exige un renvoi avant l’expiration d’un décompte à effet réputé (DEC-067).
 |0.2.0 |2026-11-18 |Ne compte que les étapes de révision qui ont maintenu ou modifié le résultat (DEC-060, DEC-061).
 |0.1.0 |2026-11-15 |Première version.
 |===

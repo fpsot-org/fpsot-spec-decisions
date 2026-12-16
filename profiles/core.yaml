@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Community-Spec-1.0
 # Jurisdiction profile of the FPSOT decisions specification (DEC-011, DEC-012), in the form
-# of the class Profile of model/decisions.yaml. Released apart from the core rules.
+# of the class DecisionProfile of model/decisions.yaml. Released apart from the core rules.
 # The core profile applies to every decision type. It sets no mandatory control of its
 # own beyond the core rules; a deploying body adds the profiles whose law applies.
 code: core

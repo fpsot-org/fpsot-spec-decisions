@@ -66,6 +66,12 @@ Doit-il donner l’avis et l’explication d’abord en français?
 Cela vaut-il même quand la personne a choisi l’anglais?
 Le rendu à partir de codes au moment de l’avis, selon DEC-056, respecte-t-il une obligation de garder la version envoyée?
 
+3. *Décisions réputées et révision humaine.* Un enregistrement réputé ne nomme aucune étape de révision, selon DEC-049.
+Quand un niveau de profil exige une révision humaine, DEC-067 oblige le service à renvoyer l’enregistrement avant l’expiration.
+L’enregistrement réputé révise alors ce renvoi.
+La loi accepte-t-elle ce résultat, ou exige-t-elle que l’organisme atteste l’effet réputé?
+Un organisme peut-il consigner une décision réputée par logiciel seulement?
+
 == Personnes qui révisent et membres du personnel
 
 1. *Preuves de l’examen.* Un organisme peut-il consigner, selon DEC-065, le temps passé à réviser?
@@ -91,5 +97,6 @@ Une décision judiciaire fixe-t-elle une norme pour les motifs d’une décision
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |2026-12-16 |Ajoute la question sur les décisions réputées et la révision humaine (DEC-049, DEC-067).
 |0.1.0 |2026-11-15 |Première version.
 |===

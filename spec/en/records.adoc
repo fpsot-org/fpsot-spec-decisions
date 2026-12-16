@@ -36,6 +36,7 @@ It MUST hold the fields of this table, and take each field from the specificatio
 |`automationDegree`, `reviewStepIds` |This specification, with reviewers as identity actors |DEC-060, IAM-091
 |`predecessorId`, `changeCause` |This specification: a revision |DEC-043
 |`trace` |This specification, by reference |DEC-048
+|`deemed` |This specification: a result that a clock expiry produced |DEC-049
 |Integrity |Log: seal, manifest and transparency log |DEC-045
 |===
 
@@ -77,7 +78,7 @@ A reference to a source system that can change or destroy the value cannot eithe
 *DEC-043.* A decision service MUST NOT change or delete a decision record before its retention ends.
 To correct, review, reconsider or reprocess a decision, it MUST create a new record.
 The new record MUST name the old one in `predecessorId`, give a `changeCause` code and hold every field again.
-A record that revises a `referred` record with a `decided` result MUST name at least one review step.
+A `decided` record that revises a `referred` one MUST name a review step, unless DEC-049 marks it deemed.
 A record that revises an `insufficient-information` record MUST rest on new inputs or on a review step.
 It MUST NOT rest on elapsed time alone.
 
@@ -158,6 +159,29 @@ The deploying body MUST keep the trace as long as the record.
 link:https://openfisca.readthedocs.io/en/latest/openfisca-python-api/tracer.html[OpenFisca] records the value of each parameter for each period in its trace.
 A trace by reference keeps the record small and readable, while the detail stays available for a review.
 
+== Deemed decisions
+
+[[DEC-049]]
+*DEC-049.* A decision record whose result the expiry of a clock produced MUST set `deemed` to `true`.
+That happens where a rule of a profile gives silence an effect, such as a deemed acceptance.
+Such a record MUST have the result kind `decided` and the degree `fully-automated`.
+It MUST NOT name a review step.
+It MUST name the clock expiry among its inputs by reference, under DEC-042.
+A record that a person decided or confirmed MUST NOT set `deemed`.
+
+Nobody decides a deemed decision: the law draws it from the silence of the body once a time limit passes.
+The mark tells a reader so without a look at the inputs.
+The case specification records the expiry and its effect under CAS-065.
+The permits specification relies on this mark under PRM-086.
+
+The check `examples/check-examples.py` refuses a deemed record that names a review step or a degree other than `fully-automated`.
+It also refuses one that does not name the input `clock-expiry` of the examples by reference.
+It cannot find an unmarked record that a clock produced, since the clock lives in the case record.
+The file `examples/deemed/decision-record-deemed.json` shows a deemed acceptance.
+
+DEC-061 does not apply to a deemed record.
+DEC-067 sets what a level that asks for human review requires instead.
+
 == References
 
 === Informative
@@ -170,6 +194,7 @@ A trace by reference keeps the record small and readable, while the detail stays
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Marks a decision that a clock expiry produced (DEC-049), which needs no review step when it revises a referred record (DEC-043, DEC-067).
 |0.2.0 |2026-11-18 |Defines the replay of a reviewed record (DEC-047).
 |0.1.0 |2026-11-15 |First version.
 |===

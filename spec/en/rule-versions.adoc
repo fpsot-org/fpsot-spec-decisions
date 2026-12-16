@@ -106,6 +106,10 @@ France, the Robodebt inquiry and the SyRI judgment all point toward published ru
 Some law lets a body keep back protected information, such as details that would help people defeat a control.
 Whether a body can still keep back rules that are open source is a question for counsel.
 
+The {abbr-fpsot} integrations specification shows how to describe a release of decision rules as a dataset.
+INT-093 sets that mapping on its link:https://fpsot.org/integrations/open-data/[open data page].
+That page is informative here, and adds no duty to this rule.
+
 == References
 
 === Informative
@@ -119,6 +123,7 @@ Whether a body can still keep back rules that are open source is a question for 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Points to the integrations description of a rule release as a dataset (DEC-038).
 |0.2.0 |2026-11-18 |Names the attribute for the review window (DEC-034) and links an archived copy of a source.
 |0.1.0 |2026-11-15 |First version.
 |===

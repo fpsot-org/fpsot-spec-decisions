@@ -37,6 +37,8 @@ The record then keeps the outcome that the rules proposed in `recommendedOutcome
 The final record MUST name the review steps that led to it, and revise the referred record under DEC-043.
 Each review step MUST be about a record that the final record revises.
 
+This rule does not apply to a deemed record of DEC-049.
+The law draws its result from the expiry of a clock, not from the service.
 The service applies this rule, so no rule provider can skip it.
 The files `examples/decision-record-1.json`, `examples/review-step.json` and `examples/decision-record-2.json` show the three records of one gated decision.
 
@@ -99,6 +101,22 @@ The proposed text of the federal directive asks institutions to document and ana
 That point is _to be verified_ against the 2025 text.
 High override rates show a weak rule, and rates near zero can show automation bias.
 
+== Deemed decisions under human review
+
+[[DEC-067]]
+*DEC-067.* A level or a decision type can ask for human review where a clock has a deemed effect.
+The decision service MUST then refer the record for review before the clock expires.
+That record MUST be `referred`, with the reason `human-review-required` of DEC-061.
+A deemed record under DEC-049 at such a level MUST revise that referred record under DEC-043.
+It MUST NOT name a review step, as DEC-049 says.
+
+The law, not the service, draws the result from the expiry.
+The referral gives a person time to decide before the expiry.
+A deemed result then follows only when nobody acted.
+A deemed record that revises no referral shows that no person had the chance to act.
+The check `examples/check-examples.py` refuses it.
+Whether the law asks the body to attest a deemed effect stays a question for counsel.
+
 == References
 
 === Informative
@@ -112,6 +130,7 @@ High override rates show a weak rule, and rates near zero can show automation bi
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Leaves a deemed record out of DEC-061, and asks for a referral before the expiry of a clock with a deemed effect (DEC-067).
 |0.2.0 |2026-11-18 |Counts only the review steps that kept or changed the result (DEC-060, DEC-061).
 |0.1.0 |2026-11-15 |First version.
 |===

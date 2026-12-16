@@ -37,6 +37,7 @@ Il DOIT contenir les champs de ce tableau, et tirer chaque champ de la spécific
 |`automationDegree`, `reviewStepIds` |Cette spécification, avec les personnes qui révisent comme acteurs de l’identité |DEC-060, IAM-091
 |`predecessorId`, `changeCause` |Cette spécification : une révision |DEC-043
 |`trace` |Cette spécification, par référence |DEC-048
+|`deemed` |Cette spécification : un résultat que l’expiration d’un décompte a produit |DEC-049
 |Intégrité |Journal : cachet, manifeste et journal de transparence |DEC-045
 |===
 
@@ -78,7 +79,7 @@ Une référence à un système source qui peut modifier ou détruire la valeur n
 *DEC-043.* Un service de décision NE DOIT PAS modifier ni supprimer un enregistrement avant la fin de sa conservation.
 Pour corriger, réviser, réexaminer ou retraiter une décision, il DOIT créer un nouvel enregistrement.
 Le nouvel enregistrement DOIT nommer l’ancien dans `predecessorId`, donner un code `changeCause` et contenir de nouveau tous les champs.
-Un enregistrement qui révise un enregistrement `referred` par un résultat `decided` DOIT nommer au moins une étape de révision.
+Un enregistrement `decided` qui révise un enregistrement `referred` DOIT nommer une étape de révision, sauf un enregistrement réputé de DEC-049.
 Un enregistrement qui révise un enregistrement `insufficient-information` DOIT reposer sur de nouveaux intrants ou sur une étape de révision.
 Il NE DOIT PAS reposer sur le seul passage du temps.
 
@@ -162,6 +163,30 @@ L’organisme responsable DOIT garder la trace aussi longtemps que l’enregistr
 link:https://openfisca.readthedocs.io/en/latest/openfisca-python-api/tracer.html[OpenFisca] inscrit dans sa trace la valeur de chaque paramètre pour chaque période.
 Une trace par référence garde l’enregistrement court et lisible, et le détail reste disponible pour une révision.
 
+== Décisions réputées
+
+[[DEC-049]]
+*DEC-049.* Un enregistrement de décision dont le résultat vient de l’expiration d’un décompte DOIT mettre `deemed` à `true`.
+C’est le cas quand une règle d’un profil donne un effet au silence, comme une acceptation implicite.
+Un tel enregistrement DOIT avoir le type de résultat `decided` et le degré `fully-automated`.
+Il NE DOIT PAS nommer d’étape de révision.
+Il DOIT nommer l’expiration du décompte parmi ses intrants, par référence, selon DEC-042.
+Un enregistrement qu’une personne a décidé ou confirmé NE DOIT PAS mettre `deemed`.
+
+Personne ne prend une décision réputée : la loi la tire du silence de l’organisme une fois un délai écoulé.
+La marque le dit au lecteur sans qu’il ait à lire les intrants.
+La spécification sur les affaires consigne l’expiration et son effet selon CAS-065.
+La spécification sur les permis s’appuie sur cette marque selon PRM-086.
+
+Le contrôle `examples/check-examples.py` refuse un enregistrement réputé qui nomme une étape de révision ou un degré autre que `fully-automated`.
+Il refuse aussi celui qui ne nomme pas par référence l’intrant `clock-expiry` des exemples.
+Il ne peut pas trouver un enregistrement sans marque qu’un décompte a produit.
+Le décompte vit en effet dans le dossier de l’affaire.
+Le fichier `examples/deemed/decision-record-deemed.json` montre une acceptation implicite.
+
+DEC-061 ne s’applique pas à un enregistrement réputé.
+DEC-067 fixe ce qu’exige à la place un niveau qui demande une révision humaine.
+
 == Références
 
 === Références informatives
@@ -174,6 +199,7 @@ Une trace par référence garde l’enregistrement court et lisible, et le déta
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |2026-12-16 |Marque une décision que l’expiration d’un décompte a produite (DEC-049), qui ne nomme aucune étape de révision quand elle révise un enregistrement renvoyé (DEC-043, DEC-067).
 |0.2.0 |2026-11-18 |Définit la réexécution d’un enregistrement révisé (DEC-047).
 |0.1.0 |2026-11-15 |Première version.
 |===

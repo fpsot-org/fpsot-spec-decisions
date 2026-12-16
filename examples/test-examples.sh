@@ -2,7 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Tests examples/check-examples.py: the repository passes, and each broken copy fails
 # for the reason that its case names. Each case copies the files that the check reads,
-# breaks one rule, and expects the check to report that rule.
+# breaks one rule, and expects the check to report that rule. When linkml-validate is on the
+# PATH, the profiles, the decision type, the parameter set, the decision records, the review
+# step and the notice are also validated against the LinkML model.
+#
+# FPSOT_EXAMPLE_TOOLS=required, which the action setup-example-tools of fpsot-org/GitHub-Actions
+# sets in CI, makes a missing LinkML, rdflib or pyshacl fail the run. Without it, as on a
+# workstation, the steps that need a missing tool are skipped with a note.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 check="$here/examples/check-examples.py"
@@ -10,8 +16,38 @@ fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+missing=""
+command -v linkml-validate >/dev/null 2>&1 || missing="$missing linkml-validate"
+python3 -c 'import rdflib' >/dev/null 2>&1 || missing="$missing rdflib"
+python3 -c 'import pyshacl' >/dev/null 2>&1 || missing="$missing pyshacl"
+if [ -n "$missing" ] && [ "${FPSOT_EXAMPLE_TOOLS:-}" = required ]; then
+  echo "FAIL: FPSOT_EXAMPLE_TOOLS=required, but these tools are missing:$missing"
+  echo "Install them with the action setup-example-tools of fpsot-org/GitHub-Actions, or unset the variable."
+  exit 1
+fi
+
 if ! python3 -I "$check" "$here"; then
   echo "FAIL: the repository itself does not pass"; fail=1
+fi
+
+# LinkML validation against the model.
+if command -v linkml-validate >/dev/null 2>&1; then
+  lfail=0
+  lv() {
+    local out
+    if ! out=$(linkml-validate -s "$here/model/decisions.yaml" -C "$1" "$2" 2>&1); then
+      echo "FAIL: linkml-validate $1 ${2#"$here"/}:"; echo "$out" | head -5; lfail=1
+    fi
+  }
+  for f in "$here"/profiles/*.yaml; do lv DecisionProfile "$f"; done
+  lv DecisionType "$here/examples/decision-type.yaml"
+  for f in "$here"/examples/parameters/*.yaml; do lv ParameterSet "$f"; done
+  for f in "$here"/examples/decision-record*.json "$here"/examples/deemed/decision-record*.json; do lv DecisionRecord "$f"; done
+  for f in "$here"/examples/review-step*.json; do lv ReviewStep "$f"; done
+  for f in "$here"/examples/notice*.json; do lv Notice "$f"; done
+  if [ $lfail -eq 0 ]; then echo "ok: linkml-validate accepts the profiles and the example files"; else fail=1; fi
+else
+  echo "note: linkml-validate is not installed, so only the structural check runs"
 fi
 
 # case_fails NAME EXPECTED-REGEX PYTHON: the script runs in a copy of the repository.
@@ -119,6 +155,40 @@ case_fails reviewer-id-in-event '\$\.data\.actorId is not allowed by the event s
   's = rj(S); wj("examples/decision-event-review-step.json", {"specversion": "1.0", "id": s["id"], "source": "/v1/review-steps", "type": "org.fpsot.decisions.review-step.recorded", "time": s["createdAt"], "datacontenttype": "application/json", "data": {"reviewStepId": s["id"], "decisionId": s["decisionId"], "actorId": s["actorId"], "actorRole": s["actorRole"], "representedPartyId": s["representedPartyId"], "action": s["action"], "agreement": s["agreement"]}})'
 case_fails notice-without-timestamps 'createdAt is required in Notice \(DEC-040\)' \
   'd = rj(N); del d["createdAt"]; wj(N, d)'
+case_fails person-decided-marked-deemed 'a deemed record names no review step and no person, and its degree is fully-automated \(DEC-049\)' \
+  'd = rj(R2); d["deemed"] = True; wj(R2, d)'
+case_fails deemed-names-deciding-person 'a deemed record names no review step and no person, and its degree is fully-automated \(DEC-049\)' \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["automationDegree"] = "human-decided"; wj(p, d)'
+case_fails deemed-without-expiry-reference 'a deemed record names the clock expiry among its inputs by reference \(DEC-049\)' \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["inputs"] = [dict(i, value="2026-12-01") for i in d["inputs"]]; [i.pop("reference") for i in d["inputs"]]; wj(p, d)'
+case_fails deemed-without-clock-input 'a deemed record names the clock expiry among its inputs by reference \(DEC-049\)' \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["inputs"] = [i for i in d["inputs"] if i["name"] != "clock-expiry"]; wj(p, d)'
+case_fails deemed-at-review-level-without-referral 'revises the record referred with human-review-required before the expiry \(DEC-067, DEC-043\)' \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["profiles"] = [{"code": "core", "version": "0.1.0"}, {"code": "ca-federal", "version": "0.1.0"}]; d["impactLevel"] = "level-3"; wj(p, d)'
+
+# case_passes NAME PYTHON: the changed copy still passes.
+case_passes() {
+  local name=$1 script=$2 dir="$tmp/$1" out
+  mkdir -p "$dir"
+  cp -r "$here/model" "$here/profiles" "$here/registry" "$here/examples" "$dir/"
+  (cd "$dir" && python3 -I -c "import json, yaml
+def rj(p): return json.load(open(p, encoding='utf-8'))
+def wj(p, d): json.dump(d, open(p, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+$script") || { echo "FAIL: case $name: the setup script failed"; fail=1; return; }
+  if ! out=$(python3 -I "$check" "$dir" 2>&1); then
+    echo "FAIL: case $name should pass:"; echo "$out" | grep FAIL | head -5; fail=1
+  else
+    echo "ok: case $name passes"
+  fi
+}
+
+# A deemed record at a level that asks for human review revises the referral made before the expiry (DEC-067).
+case_passes deemed-at-review-level-revises-referral \
+  'p = "examples/deemed/decision-record-deemed.json"; d = rj(p); d["profiles"] = [{"code": "core", "version": "0.1.0"}, {"code": "ca-federal", "version": "0.1.0"}]; d["impactLevel"] = "level-3"
+r = {k: v for k, v in d.items() if k not in ("outcome", "deemed")}
+r.update(id="019a7c21-5b3e-7d40-8f12-3a4b5c6d7e00", resultKind="referred", referralReason="human-review-required", recommendedOutcome="granted", inputs=[i for i in d["inputs"] if i["name"] != "clock-expiry"], recordTime="2026-11-20T00:00:00.000Z", startedAt="2026-11-20T00:00:00.120Z", completedAt="2026-11-20T00:00:00.140Z", createdAt="2026-11-20T00:00:00.150Z", updatedAt="2026-11-20T00:00:00.150Z")
+wj("examples/deemed/referred-record.json", r)
+d["predecessorId"] = r["id"]; d["changeCause"] = "clock-expiry"; wj(p, d)'
 
 [ $fail -eq 0 ] && echo "PASS: every case"
 exit $fail

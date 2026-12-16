@@ -1,0 +1,80 @@
+{
+  "id": "019a7c21-5b3e-7d40-8f12-3a4b5c6d7e01",
+  "decisionType": "example-building-permit",
+  "decisionTypeVersion": "1.0.0",
+  "profiles": [
+    {
+      "code": "core",
+      "version": "0.1.0"
+    }
+  ],
+  "impactLevel": "level-2",
+  "objects": [
+    {
+      "type": "PartyRole",
+      "id": "019a7c20-1a2b-7c3d-8e4f-5a6b7c8d9e10",
+      "qualifier": "subject"
+    },
+    {
+      "type": "Application",
+      "id": "019a7c20-2b3c-7d4e-9f50-6b7c8d9e0f21",
+      "qualifier": "case"
+    }
+  ],
+  "legalAuthorities": [
+    {
+      "uri": "https://laws.example.org/eng/acts/P-2/section-10.html",
+      "otherLanguageUris": [
+        "https://laws.example.org/fra/lois/P-2/article-10.html"
+      ],
+      "citation": "Example Permits Act, s. 10"
+    }
+  ],
+  "ruleSet": {
+    "code": "example-building-permit",
+    "version": "1.0.0",
+    "digest": "5f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d",
+    "buildCoordinates": "org.example.permits:example-building-permit-rules:1.0.0"
+  },
+  "effectiveDate": "2026-10-01",
+  "recordTime": "2026-12-01T00:00:00.000Z",
+  "startedAt": "2026-12-01T00:00:00.120Z",
+  "completedAt": "2026-12-01T00:00:00.140Z",
+  "inputs": [
+    {
+      "name": "clock-expiry",
+      "reference": "https://cases.example.org/clock-expiries/019a7c20-3c4d-7e5f-8a61-7c8d9e0f1a32",
+      "source": "case-service",
+      "asOfDate": "2026-12-01",
+      "collectionMethod": "service-record"
+    },
+    {
+      "name": "application-set",
+      "reference": "https://applications.example.org/sealed-sets/019a7c20-4d5e-7f60-9b72-8d9e0f1a2b43",
+      "source": "application-service",
+      "asOfDate": "2026-10-01",
+      "collectionMethod": "online-form"
+    }
+  ],
+  "resultKind": "decided",
+  "outcome": "granted",
+  "reasonScheme": "https://vocab.example.org/example-building-permit-reasons/versions/1.0.0",
+  "reasons": [
+    {
+      "code": "response-time-expired",
+      "rank": 1,
+      "principal": true,
+      "clause": {
+        "uri": "https://laws.example.org/eng/acts/P-2/section-12.html",
+        "otherLanguageUris": [
+          "https://laws.example.org/fra/lois/P-2/article-12.html"
+        ],
+        "citation": "Example Permits Act, s. 12"
+      }
+    }
+  ],
+  "automationDegree": "fully-automated",
+  "deemed": true,
+  "createdAt": "2026-12-01T00:00:00.150Z",
+  "updatedAt": "2026-12-01T00:00:00.150Z"
+}

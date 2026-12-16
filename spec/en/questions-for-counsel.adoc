@@ -63,6 +63,12 @@ Must it give the notice and the explanation in French first?
 Does that hold even when the person chose English?
 Does rendering from codes at notice time, under DEC-056, meet any duty to keep the version that the body sent?
 
+3. *Deemed decisions under human review.* A deemed record names no review step, under DEC-049.
+Where a profile level asks for human review, DEC-067 has the service refer the record before the expiry.
+The deemed record then revises that referral.
+Does the law accept that result, or must the body attest the deemed effect?
+May a body record a deemed decision by software alone?
+
 == Reviewers and employees
 
 1. *Engagement evidence.* Can a body capture the time that a reviewer spends and whether they opened the explanation, under DEC-065?
@@ -85,5 +91,6 @@ Does any case set a standard for the reasons of a decision that a rules engine h
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Adds the question on deemed decisions under human review (DEC-049, DEC-067).
 |0.1.0 |2026-11-15 |First version.
 |===

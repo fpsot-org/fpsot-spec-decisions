@@ -8,9 +8,9 @@
 - [Jurisdiction profiles](spec/en/profiles.adoc): DEC-010 to DEC-014.
 - [Decision contract](spec/en/contract.adoc): DEC-020 to DEC-028.
 - [Rule versions and effective dates](spec/en/rule-versions.adoc): DEC-030 to DEC-038.
-- [Decision records](spec/en/records.adoc): DEC-040 to DEC-048.
+- [Decision records](spec/en/records.adoc): DEC-040 to DEC-049.
 - [Reasons and explanations](spec/en/reasons.adoc): DEC-050 to DEC-058.
-- [Human review](spec/en/human-review.adoc): DEC-060 to DEC-066.
+- [Human review](spec/en/human-review.adoc): DEC-060 to DEC-067.
 - [Interfaces and events](spec/en/api-events.adoc): DEC-070 to DEC-073.
 - [Testing and conformance](spec/en/testing.adoc): DEC-080 to DEC-086.
 - [Rules as code maturity](spec/en/maturity.adoc): informative.
