@@ -16,6 +16,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The model no longer defines its own `OpaqueId`, `SemanticVersion`, `Sha256Digest`, `LanguageTag`, `Any` and `LegalSource`, and uses the shared definitions of the data types model instead (DAT-090). The patterns are the same.
 - `LegalSource` gains the optional `citation` of the shared definition (DAT-098), beside `uri` and `otherLanguageUris`. Every record that was valid stays valid; `examples/check-examples.py` accepts a citation with spaces.
 - DEC-038 points, as information only, to the open data page of the integrations specification (INT-093), which shows how to describe a release of decision rules as a DCAT dataset.
+- The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the profiles and the example files against the LinkML model. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step.
 - The model is version 0.3.0.
 
 ### Added

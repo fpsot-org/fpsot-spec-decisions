@@ -2,7 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Tests examples/check-examples.py: the repository passes, and each broken copy fails
 # for the reason that its case names. Each case copies the files that the check reads,
-# breaks one rule, and expects the check to report that rule.
+# breaks one rule, and expects the check to report that rule. When linkml-validate is on the
+# PATH, the profiles, the decision type, the parameter set, the decision records, the review
+# step and the notice are also validated against the LinkML model.
+#
+# FPSOT_EXAMPLE_TOOLS=required, which the action setup-example-tools of fpsot-org/GitHub-Actions
+# sets in CI, makes a missing LinkML, rdflib or pyshacl fail the run. Without it, as on a
+# workstation, the steps that need a missing tool are skipped with a note.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 check="$here/examples/check-examples.py"
@@ -10,8 +16,38 @@ fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+missing=""
+command -v linkml-validate >/dev/null 2>&1 || missing="$missing linkml-validate"
+python3 -c 'import rdflib' >/dev/null 2>&1 || missing="$missing rdflib"
+python3 -c 'import pyshacl' >/dev/null 2>&1 || missing="$missing pyshacl"
+if [ -n "$missing" ] && [ "${FPSOT_EXAMPLE_TOOLS:-}" = required ]; then
+  echo "FAIL: FPSOT_EXAMPLE_TOOLS=required, but these tools are missing:$missing"
+  echo "Install them with the action setup-example-tools of fpsot-org/GitHub-Actions, or unset the variable."
+  exit 1
+fi
+
 if ! python3 -I "$check" "$here"; then
   echo "FAIL: the repository itself does not pass"; fail=1
+fi
+
+# LinkML validation against the model.
+if command -v linkml-validate >/dev/null 2>&1; then
+  lfail=0
+  lv() {
+    local out
+    if ! out=$(linkml-validate -s "$here/model/decisions.yaml" -C "$1" "$2" 2>&1); then
+      echo "FAIL: linkml-validate $1 ${2#"$here"/}:"; echo "$out" | head -5; lfail=1
+    fi
+  }
+  for f in "$here"/profiles/*.yaml; do lv DecisionProfile "$f"; done
+  lv DecisionType "$here/examples/decision-type.yaml"
+  for f in "$here"/examples/parameters/*.yaml; do lv ParameterSet "$f"; done
+  for f in "$here"/examples/decision-record*.json "$here"/examples/deemed/decision-record*.json; do lv DecisionRecord "$f"; done
+  for f in "$here"/examples/review-step*.json; do lv ReviewStep "$f"; done
+  for f in "$here"/examples/notice*.json; do lv Notice "$f"; done
+  if [ $lfail -eq 0 ]; then echo "ok: linkml-validate accepts the profiles and the example files"; else fail=1; fi
+else
+  echo "note: linkml-validate is not installed, so only the structural check runs"
 fi
 
 # case_fails NAME EXPECTED-REGEX PYTHON: the script runs in a copy of the repository.
