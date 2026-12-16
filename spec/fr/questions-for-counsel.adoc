@@ -97,6 +97,6 @@ Une décision judiciaire fixe-t-elle une norme pour les motifs d’une décision
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Ajoute la question sur les décisions réputées et la révision humaine (DEC-049, DEC-067).
+|0.3.0 |2026-12-16 |Ajoute la question sur les décisions réputées et la révision humaine (DEC-049, DEC-067).
 |0.1.0 |2026-11-15 |Première version.
 |===

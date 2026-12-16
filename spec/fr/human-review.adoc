@@ -132,7 +132,7 @@ Savoir si la loi exige que l’organisme atteste un effet réputé reste une que
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Exclut un enregistrement réputé de DEC-061, et exige un renvoi avant l’expiration d’un décompte à effet réputé (DEC-067).
+|0.3.0 |2026-12-16 |Exclut un enregistrement réputé de DEC-061, et exige un renvoi avant l’expiration d’un décompte à effet réputé (DEC-067).
 |0.2.0 |2026-11-18 |Ne compte que les étapes de révision qui ont maintenu ou modifié le résultat (DEC-060, DEC-061).
 |0.1.0 |2026-11-15 |Première version.
 |===

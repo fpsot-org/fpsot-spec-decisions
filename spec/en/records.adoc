@@ -194,7 +194,7 @@ DEC-067 sets what a level that asks for human review requires instead.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Marks a decision that a clock expiry produced (DEC-049), which needs no review step when it revises a referred record (DEC-043, DEC-067).
+|0.3.0 |2026-12-16 |Marks a decision that a clock expiry produced (DEC-049), which needs no review step when it revises a referred record (DEC-043, DEC-067).
 |0.2.0 |2026-11-18 |Defines the replay of a reviewed record (DEC-047).
 |0.1.0 |2026-11-15 |First version.
 |===

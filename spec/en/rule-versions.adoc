@@ -123,7 +123,7 @@ That page is informative here, and adds no duty to this rule.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Points to the integrations description of a rule release as a dataset (DEC-038).
+|0.3.0 |2026-12-16 |Points to the integrations description of a rule release as a dataset (DEC-038).
 |0.2.0 |2026-11-18 |Names the attribute for the review window (DEC-034) and links an archived copy of a source.
 |0.1.0 |2026-11-15 |First version.
 |===

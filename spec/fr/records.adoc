@@ -199,7 +199,7 @@ DEC-067 fixe ce qu’exige à la place un niveau qui demande une révision humai
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Marque une décision que l’expiration d’un décompte a produite (DEC-049), qui ne nomme aucune étape de révision quand elle révise un enregistrement renvoyé (DEC-043, DEC-067).
+|0.3.0 |2026-12-16 |Marque une décision que l’expiration d’un décompte a produite (DEC-049), qui ne nomme aucune étape de révision quand elle révise un enregistrement renvoyé (DEC-043, DEC-067).
 |0.2.0 |2026-11-18 |Définit la réexécution d’un enregistrement révisé (DEC-047).
 |0.1.0 |2026-11-15 |Première version.
 |===

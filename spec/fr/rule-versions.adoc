@@ -129,7 +129,7 @@ Cette page est informative ici et n’ajoute aucune obligation à cette règle.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Renvoie à la description d’une version de règles comme jeu de données, dans la spécification sur les intégrations (DEC-038).
+|0.3.0 |2026-12-16 |Renvoie à la description d’une version de règles comme jeu de données, dans la spécification sur les intégrations (DEC-038).
 |0.2.0 |2026-11-18 |Nomme l’attribut de la période de révision (DEC-034) et donne une copie archivée d’une source.
 |0.1.0 |2026-11-15 |Première version.
 |===

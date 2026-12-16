@@ -91,6 +91,6 @@ Does any case set a standard for the reasons of a decision that a rules engine h
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Adds the question on deemed decisions under human review (DEC-049, DEC-067).
+|0.3.0 |2026-12-16 |Adds the question on deemed decisions under human review (DEC-049, DEC-067).
 |0.1.0 |2026-11-15 |First version.
 |===

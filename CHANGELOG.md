@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
 ### Changed (breaking)
 
 - The class `Profile` of `model/decisions.yaml` is now `DecisionProfile`, so that it no longer clashes with the profile classes of other FPSOT models. A tool or a model that names `Profile` must use the new name; the profile files themselves do not change (DEC-011).
@@ -76,6 +78,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The generated forms of the model under DMO-014 and DMO-015 are deferred to the conformance suite.
 - The `model/examples/` folder of DMO-017 is deferred to the conformance suite; the examples sit in `examples/` for now.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-decisions/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-decisions/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/fpsot-org/fpsot-spec-decisions/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/fpsot-org/fpsot-spec-decisions/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-decisions/releases/tag/v0.1.0

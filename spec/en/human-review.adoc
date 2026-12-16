@@ -130,7 +130,7 @@ Whether the law asks the body to attest a deemed effect stays a question for cou
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Leaves a deemed record out of DEC-061, and asks for a referral before the expiry of a clock with a deemed effect (DEC-067).
+|0.3.0 |2026-12-16 |Leaves a deemed record out of DEC-061, and asks for a referral before the expiry of a clock with a deemed effect (DEC-067).
 |0.2.0 |2026-11-18 |Counts only the review steps that kept or changed the result (DEC-060, DEC-061).
 |0.1.0 |2026-11-15 |First version.
 |===
